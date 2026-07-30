@@ -3781,6 +3781,84 @@ class Garlicoin(Coin):
     ]
 
 
+class Clam(ScryptMixin, Coin):
+    NAME = "Clam"
+    SHORTNAME = "CLAM"
+    NET = "mainnet"
+    XPUB_VERBYTES = bytes.fromhex("0488b21e")
+    XPRV_VERBYTES = bytes.fromhex("0488ade4")
+    P2PKH_VERBYTE = bytes.fromhex("89")
+    P2SH_VERBYTES = (bytes.fromhex("0d"),)
+    WIF_BYTE = bytes.fromhex("85")
+    GENESIS_HASH = ('00000c3ce6b3d823a35224a39798eca9'
+                    'ad889966aeb5a9da7b960ffb9869db35')
+    DESERIALIZER = lib_tx.DeserializerTrezarcoin
+    DAEMON = daemon.FakeEstimateFeeDaemon
+    TX_COUNT = 10553627
+    TX_COUNT_HEIGHT = 4691882
+    TX_PER_BLOCK = 2
+    RPC_PORT = 30174
+    REORG_LIMIT = 2000
+
+
+class Diabase(Dash):
+    NAME = "Diabase"
+    SHORTNAME = "DIAC"
+    NET = "mainnet"
+    GENESIS_HASH = ('0000057be3e5420fcefa43eda26de60a'
+                    '3802bfc55a967443b07a41c133e0008f')
+    TX_COUNT = 25640
+    TX_COUNT_HEIGHT = 181237
+    TX_PER_BLOCK = 2
+    RPC_PORT = 7675
+
+
+class Riecoin(Coin):
+    NAME = "Riecoin"
+    SHORTNAME = "RIC"
+    NET = "mainnet"
+    P2PKH_VERBYTE = bytes.fromhex("3c")
+    P2SH_VERBYTES = (bytes.fromhex("41"),)
+    WIF_BYTE = bytes.fromhex("bc")
+    GENESIS_HASH = ('e1ea18d0676ef9899fbc78ef428d1d26'
+                    'a2416d0f0441d46668d33bcb41275740')
+    DESERIALIZER = lib_tx.DeserializerSegWit
+    BASIC_HEADER_SIZE = 112
+    TX_COUNT = 920177
+    TX_COUNT_HEIGHT = 2108109
+    TX_PER_BLOCK = 2
+    RPC_PORT = 28332
+    REORG_LIMIT = 5000
+
+    @classmethod
+    def header_hash_rev(cls, header):
+        '''Given a header return the hash.'''
+        import riecoin_module as riecoin
+        return hex_str_to_hash(riecoin.riecoin_hash(hash_to_hex_str(header[::-1])))
+
+
+class Pepecoin(AuxPowMixin, Coin):
+    NAME = "Pepecoin"
+    SHORTNAME = "PEP"
+    NET = "mainnet"
+    XPUB_VERBYTES = bytes.fromhex("02facafd")
+    XPRV_VERBYTES = bytes.fromhex("02fac398")
+    P2PKH_VERBYTE = bytes.fromhex("38")
+    P2SH_VERBYTES = (bytes.fromhex("16"),)
+    WIF_BYTE = bytes.fromhex("9e")
+    GENESIS_HASH = ('37981c0c48b8d48965376c8a42ece9a0'
+                    '838daadb93ff975cb091f57f8c2a5faa')
+    PEERS = [
+        'electrum.pepeblocks.com t50001 s50002',
+        'electrum.pepelum.site t50001 s50002',
+    ]
+    TX_COUNT = 121100
+    TX_COUNT_HEIGHT = 86777
+    TX_PER_BLOCK = 20
+    REORG_LIMIT = 2000
+    DESERIALIZER = lib_tx.DeserializerAuxPowSegWit
+
+
 class Ferrite(Coin):
     NAME = "Ferrite"
     SHORTNAME = "FEC"
